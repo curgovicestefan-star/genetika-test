@@ -14,8 +14,8 @@ html,body{min-height:100%;margin:0}body{display:grid;place-items:center;backgrou
 (async()=>{
   try {
     if (!('DecompressionStream' in window)) throw new Error('Браузер не поддерживает распаковку gzip.');
-    const parts = await Promise.all([1,2,3,4,5,6].map(async n => {
-      const r = await fetch('./source/part-' + n + '.txt');
+    const parts = await Promise.all(Array.from({length:8}, (_, i) => i + 1).map(async n => {
+      const r = await fetch('./archive/p0' + n + '.txt');
       if (!r.ok) throw new Error('Не удалось загрузить файл ' + n);
       return (await r.text()).trim();
     }));
